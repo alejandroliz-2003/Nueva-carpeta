@@ -1,20 +1,133 @@
 # Aula
 
-En modo de demostración, npm start abre el panel docente en http://localhost:3100 y el portal de alumnos en http://localhost:3101. Usa sofia o diego con la contraseña compartida aula123. Las sesiones duran 8 horas y se pierden al reiniciar. Publicar tarea asigna el trabajo a ambas cuentas. Cada nuevo envío crea otra entrega. El portal comparte los registros de Sofía Martínez de 3° A y Diego Hernández de 3° B. Usa solo datos ficticios. DEMO=0 desactiva el portal por defecto. Prueba completa con node test-students.js.
-Aplicación local para un docente. Requiere Node 26 y npm. Ejecuta `npm ci` y `npm start`. Abre http://127.0.0.1:3100. Para detener el servidor usa Ctrl+C en la terminal que lo ejecuta.
+Aplicación local en español para que un docente organice entregas, revise trabajos con rúbricas y registre calificaciones sobre 10. Incluye un portal de demostración para alumnos y un asistente opcional de OpenAI.
 
-El primer arranque crea aula.sqlite con ejemplos ficticios. Para iniciar una base vacía copia .env.example a .env, activa DB_FILE=clase.sqlite y DEMO=0 y reinicia. Usa un identificador único como nombre si dos alumnos del mismo grupo se llaman igual. La cuenta de cabecera es ilustrativa.
+**Puedes probar el flujo completo de entrega y revisión manual sin una clave de API.** El panel docente no requiere inicio de sesión y la base de datos no está cifrada. Usa datos ficticios y mantén ambos servicios en tu equipo.
 
-Para activar OpenAI configura OPENAI_API_KEY en .env y reinicia. El modelo se cambia con OPENAI_MODEL. El chat envía estadísticas globales, la pregunta y los últimos cuatro intercambios. Los filtros solo afectan a la lista. El análisis y los borradores envían título, criterios y respuesta. Evita datos personales en esos textos. Sin clave funcionan las tres consultas rápidas locales.
+## Inicio rápido
 
-Sin autenticación ni cifrado de base de datos. No expongas el puerto a internet. Guarda los datos fuera de carpetas sincronizadas mediante DB_FILE con ruta absoluta. El listado carga los metadatos de todas las entregas y pagina en el navegador.
+Necesitas **Node.js 26**, **npm** y un navegador. Si ya tienes el repositorio, ejecuta los dos últimos comandos desde la raíz del proyecto.
 
-Pruebas con Chromium y SQLite en memoria mediante `npx playwright install chromium` y `npm test`.
+```sh
+git clone https://github.com/alejandroliz-2003/Nueva-carpeta.git
+cd Nueva-carpeta
+npm ci
+npm start
+```
 
-## Revisión con archivos
+Con la configuración predeterminada, Aula crea `aula.sqlite`, carga entregas de ejemplo si no hay ninguna y habilita dos interfaces.
 
-En Rúbricas guarda un documento con criterios y pesos. En Nueva entrega elige la rúbrica y agrega un archivo del alumno, texto o ambos. Usa Calificar con IA y verifica los criterios, las evidencias y los máximos antes de usar la propuesta. El servidor normaliza la suma de puntos sobre 10. Usar propuesta y editar reemplaza el borrador de comentarios y nota. Guardar revisión confirma los cambios.
+| Interfaz | Dirección local | Acceso |
+| --- | --- | --- |
+| Panel docente | [127.0.0.1:3100](http://127.0.0.1:3100) | Directo |
+| Portal de alumnos | [127.0.0.1:3101](http://127.0.0.1:3101) | Usuario `sofia` o `diego` y contraseña `aula123` |
 
-Cada documento se guarda en SQLite. PDF, JPG, PNG, WebP, TXT, MD o CSV, hasta 8 MB por documento y 50 000 caracteres para texto UTF-8. Las acciones de IA envían los archivos asociados y el texto a OpenAI. Usa material anonimizado.
+Mantén la terminal abierta mientras usas Aula. Para detener ambos servicios, pulsa **Ctrl+C**. Las sesiones de alumnos caducan a las ocho horas o al reiniciar el servidor. Las entregas y revisiones permanecen en SQLite.
 
-Prueba local con node test-files.js. Para ejecutar tres consultas facturables con ejemplos ficticios usa node --env-file=.env test-files.js --live.
+## Tu primera revisión
+
+1. Abre el portal de alumnos e inicia sesión como `sofia` (Sofía Martínez, 3° A) o `diego` (Diego Hernández, 3° B).
+2. Selecciona **Suma con procedimiento** y envía una respuesta. Cada envío crea una entrega independiente.
+3. Abre o recarga el panel docente, localiza la entrega y revisa la respuesta.
+4. Escribe los comentarios, asigna una calificación de 0 a 10 y pulsa **Guardar revisión**.
+5. Vuelve al portal con la misma cuenta y recarga la página para consultar el resultado.
+
+Para crear otra actividad, usa **Publicar tarea** en el panel docente. La publicación llega a las dos cuentas de demostración. También puedes registrar un trabajo directamente con **Nueva entrega**, incluso con el portal desactivado.
+
+### Rúbricas y archivos
+
+En **Rúbricas**, guarda un documento con los criterios y sus ponderaciones. Puedes asociarlo a una tarea o seleccionarlo al registrar una entrega. La respuesta puede incluir texto, un archivo o ambos.
+
+| Tipo | Extensiones | Límites por archivo |
+| --- | --- | --- |
+| Documento | `.pdf` | 8 MB |
+| Imagen | `.jpg`, `.jpeg`, `.png`, `.webp` | 8 MB |
+| Texto UTF-8 | `.txt`, `.md`, `.csv` | 8 MB y 50 000 caracteres |
+
+Para practicar, usa [criterios.pdf](ejemplos/criterios.pdf) como rúbrica y elige una respuesta en [PDF](ejemplos/respuesta.pdf), [PNG](ejemplos/respuesta.png) o [texto](ejemplos/respuesta.txt).
+
+## Configuración
+
+`npm start` carga el archivo opcional `.env` desde la raíz del proyecto. Reinicia el servidor después de editarlo.
+
+| Variable | Valor predeterminado | Función |
+| --- | --- | --- |
+| `PORT` | `3100` | Puerto del panel docente. |
+| `DEMO` | Activado si se omite | `0` evita la carga de entregas ficticias y desactiva el inicio automático del portal. |
+| `STUDENT_PORT` | `3101` si `PORT=3100` y la demostración está activa, en otro caso `0` | `0` desactiva el portal. Un puerto explícito distinto del docente lo habilita incluso con `DEMO=0`. |
+| `DB_FILE` | `aula.sqlite` | Ruta del archivo SQLite compartido por ambas interfaces. |
+| `OPENAI_API_KEY` | Sin clave | Habilita las consultas a OpenAI y la evaluación asistida. |
+| `OPENAI_MODEL` | `gpt-4.1-mini` | Modelo utilizado para el chat y las propuestas de evaluación. |
+
+### Empezar con una base vacía
+
+Crea o edita `.env` y elige un nombre de archivo que aún no exista.
+
+```dotenv
+DEMO=0
+STUDENT_PORT=0
+DB_FILE=clase.sqlite
+```
+
+Cambiar `DEMO` conserva los registros existentes. Para recuperar la demostración original, elimina estas tres líneas y reinicia el servidor.
+
+### Asistente y evaluación con OpenAI
+
+Sin clave, el asistente local puede resumir el progreso, contar pendientes por materia y señalar la entrega pendiente más antigua. Los cálculos abarcan todas las entregas, aunque hayas filtrado la lista.
+
+Para activar OpenAI, agrega esta línea a `.env`, sustituye el valor por tu clave y reinicia Aula.
+
+```dotenv
+OPENAI_API_KEY=tu_clave_aqui
+```
+
+Con **Calificar con IA**, el servidor calcula una propuesta sobre 10 a partir de los puntos por criterio. Comprueba las evidencias, los máximos y la puntuación. **Usar propuesta y editar** reemplaza la nota y los comentarios del borrador. **Guardar revisión** confirma los cambios.
+
+> Las consultas a OpenAI pueden generar cargos. El chat general envía estadísticas globales, la pregunta y hasta seis elementos del historial. Las consultas sobre una entrega pueden incluir el título, los criterios, la respuesta y los archivos asociados. Anonimiza el contenido antes de usar estas funciones.
+
+## Datos y seguridad
+
+- Ambos servicios escuchan en `127.0.0.1`. Evita exponerlos a internet. Las dos cuentas de alumnos tienen credenciales fijas de demostración.
+- SQLite guarda también los archivos adjuntos. Para evitar la sincronización en la nube, configura `DB_FILE` con una ruta absoluta fuera de carpetas sincronizadas.
+- Aula identifica a cada alumno por nombre y grupo. Si dos personas del mismo grupo comparten nombre, usa identificadores distintos para separar sus historiales.
+- Git ignora `.env` y los archivos `*.sqlite*`. Si cambias la extensión de la base, comprueba que la nueva ruta quede excluida antes de hacer un commit.
+
+## Pruebas
+
+Las tres suites locales usan Playwright, Chromium y bases SQLite en memoria. Instala Chromium una vez después de ejecutar `npm ci`.
+
+```sh
+npx playwright install chromium
+npm test
+node test-files.js
+node test-students.js
+```
+
+| Comando | Cobertura | Puertos |
+| --- | --- | --- |
+| `npm test` | Panel docente en escritorio y móvil | `3109` |
+| `node test-files.js` | Rúbricas, archivos y validaciones | `3112` |
+| `node test-students.js` | Publicación, acceso de alumnos, envío y revisión | `3120`, `3121` |
+
+La prueba opcional con OpenAI requiere una clave en `.env` y realiza **tres consultas facturables** con ejemplos ficticios.
+
+```sh
+node --env-file=.env test-files.js --live
+```
+
+## Estructura del proyecto
+
+Aula usa Node.js, Express 5 y SQLite mediante `node:sqlite`. El navegador carga HTML, CSS y JavaScript directamente, sin un paso de compilación.
+
+| Ruta | Responsabilidad |
+| --- | --- |
+| [server.js](server.js) | Inicio del servidor, persistencia, API docente y chat. |
+| [grading.js](grading.js) | Rúbricas, validación de archivos, descargas y evaluación asistida. |
+| [students.js](students.js) | Cuentas de demostración, sesiones, tareas y envíos. |
+| [public/](public/) | Interfaz docente, gestión de materiales y publicación de tareas. |
+| [student/](student/) | Interfaz del alumno. |
+| [ejemplos/](ejemplos/) | Documentos ficticios para probar la revisión. |
+
+## Licencia
+
+El proyecto declara la licencia ISC en [package.json](package.json).
