@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Acciones docentes · Aula</title>
+  <style>
+    body {
+      font: 16px/1.55 system-ui;
+      color: #212435;
+      background: #f7f8fc;
+      margin: 0 auto;
+      max-width: 760px;
+      padding: 5vw;
+    }
+    nav,
+    section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    a {
+      color: #5034be;
+    }
+    nav a,
+    button,
+    select {
+      font: inherit;
+      border-radius: 9px;
+      padding: 9px 13px;
+      border: 1px solid #dcddea;
+      background: white;
+      color: inherit;
+      text-decoration: none;
+    }
+    button,
+    nav a[aria-current] {
+      background: #6044cf;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    select {
+      display: block;
+      max-width: 100%;
+    }
+    label {
+      max-width: 100%;
+    }
+    article {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      margin: 14px 0;
+    }
+    @media print {
+      nav,
+      button,
+      section,
+      #info,
+      a {
+        display: none;
+      }
+    }
+  </style>
+  <a href="/">← Aula</a>
+  <nav>
+    <a href="#evaluar">Evaluar pendientes</a>
+    <a href="#reporte">Generar reporte</a>
+    <a href="#clase">Preparar clase</a>
+  </nav>
+  <h1></h1>
+  <section>
+    <label>Grupo<select id="group"></select></label
+    ><label>Materia<select id="subject"></select></label>
+  </section>
+  <p id="summary"></p>
+  <p id="info"></p>
+  <button id="run" disabled>Generar con IA</button>
+  <button id="print" hidden>Imprimir o guardar PDF</button>
+  <p id="status" role="status"></p>
+  <main></main>
+  <script src="acciones.js"></script>
+</html>

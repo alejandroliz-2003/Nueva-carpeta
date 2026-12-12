@@ -2,3 +2,5 @@ node_modules/
 .env
 *.sqlite*
 check*.png
+deska-panel/resumen.json
+.video-aula/

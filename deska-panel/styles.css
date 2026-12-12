@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light dark;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  padding: 18px;
+}
+header,
+section:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+h1 {
+  margin: 0;
+  font-size: 19px;
+}
+button {
+  background: #106e61;
+  color: white;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+section {
+  margin: 18px 0;
+  font-size: 12px;
+}
+strong {
+  display: block;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+p {
+  margin: 6px 0;
+}
+progress {
+  width: 100%;
+  accent-color: #128575;
+}
+#estado {
+  font-size: 12px;
+  opacity: 0.75;
+}
+nav:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+nav button {
+  flex: 1;
+  font-size: 12px;
+  padding: 8px 5px;
+}
+article {
+  margin-top: 12px;
+  font-size: 13px;
+}
+#preview {
+  white-space: pre-line;
+}
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+}

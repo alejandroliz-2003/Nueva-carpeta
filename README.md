@@ -24,6 +24,15 @@ Con la configuración predeterminada, Aula crea `aula.sqlite`, carga entregas de
 
 Mantén la terminal abierta mientras usas Aula. Para detener ambos servicios, pulsa **Ctrl+C**. Las sesiones de alumnos caducan a las ocho horas o al reiniciar el servidor. Las entregas y revisiones permanecen en SQLite.
 
+## Panel de Deska y acciones docentes
+
+1. Ejecuta `npm start` en el puerto predeterminado 3100. El servidor genera `deska-panel/resumen.json` con estadísticas agregadas y comprueba los cambios cada cinco segundos.
+2. En Deska, abre **Paneles → Crear un panel**, carga la carpeta `deska-panel` y selecciona **Agregar al lienzo**. Pulsa **Actualizar** para consultar el último resumen.
+3. Elige **Evaluar pendientes**, **Generar reporte** o **Preparar clase**. Copia la dirección que muestra el panel en tu navegador o abre [Acciones docentes](http://127.0.0.1:3100/acciones.html).
+4. Selecciona grupo y materia. La evaluación por lote propone notas sin guardarlas. El reporte y la clase usan hasta 40 entregas revisadas recientes. Para guardar una revisión individual, vuelve al panel docente y abre la entrega.
+
+Las acciones de IA requieren `OPENAI_API_KEY` en el servidor local y pueden generar cargos. Usa datos ficticios. El archivo de resumen queda en tu equipo y se excluye de Git. Si compartes la carpeta del panel, omite ese archivo.
+
 ## Tu primera revisión
 
 1. Abre el portal de alumnos e inicia sesión como `sofia` (Sofía Martínez, 3° A) o `diego` (Diego Hernández, 3° B).
