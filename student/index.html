@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Aula · Alumnos</title
+  ><link rel="stylesheet" href="/style.css" /><link
+    rel="stylesheet"
+    href="/student.css"
+  />
+  <header>
+    <div class="bar wrap">
+      <strong
+        ><b><i data-lucide="graduation-cap"></i></b>Aula</strong
+      >
+      Alumnos<button hidden id="logout">Cerrar sesión</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <article id="login">
+      <b><i data-lucide="book-open"></i></b>
+      <h1>Entra a tu aula</h1>
+      <p>Consulta tus tareas, entrega trabajos y revisa tus calificaciones.</p>
+      <form id="access">
+        <label
+          >Usuario<input
+            required
+            autocomplete="username"
+            name="user"
+            placeholder="sofia" /></label
+        ><label
+          >Contraseña<input
+            required
+            type="password"
+            name="password"
+            autocomplete="current-password" /></label
+        ><button class="primary">Iniciar sesión</button>
+      </form>
+      <div class="demo">
+        Cuentas de prueba
+        <p>
+          Usuario <strong>sofia</strong> o <strong>diego</strong
+          ><br />Contraseña <strong>aula123</strong>
+        </p>
+      </div>
+    </article>
+    <div id="home" hidden>
+      <section class="bar">
+        <div>
+          <h1></h1>
+          <div id="group"></div>
+        </div>
+        <button id="refresh"><i data-lucide="refresh-cw"></i>Actualizar</button>
+      </section>
+      <div id="columns">
+        <div>
+          <h2>Tareas de clase</h2>
+          <div id="tasks"></div>
+        </div>
+        <div>
+          <h2>Mis entregas</h2>
+          <div id="history"></div>
+        </div>
+      </div>
+    </div>
+    <p role="alert" id="error"></p>
+  </main>
+  <dialog>
+    <form id="submission">
+      <div class="bar">
+        <h2></h2>
+        <button type="button" id="close" aria-label="Cerrar">×</button>
+      </div>
+      <p id="prompt"></p>
+      <label
+        >Mi respuesta<textarea maxlength="20000" name="body"></textarea></label
+      ><label
+        >Adjuntar archivo<input
+          type="file"
+          accept=".pdf,.jpg,.jpeg,.png,.webp,.txt,.md,.csv" /></label
+      ><small>PDF, JPG, PNG, WebP, TXT, MD o CSV · Hasta 8 MB</small>
+      <p id="notice" role="alert"></p>
+      <button class="primary">Enviar tarea</button>
+    </form>
+  </dialog>
+  <script src="/icons.js"></script>
+  <script src="/student.js"></script>
+</html>

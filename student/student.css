@@ -1,0 +1,126 @@
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  max-width: 1100px;
+}
+header .bar {
+  height: 74px;
+  flex-wrap: nowrap;
+  padding: 0;
+  color: var(--gray);
+}
+strong {
+  color: #202338;
+}
+#logout {
+  margin-left: auto;
+}
+#login {
+  max-width: 430px;
+  padding: 32px;
+  margin: 7vh auto;
+}
+#login b {
+  width: 52px;
+  height: 52px;
+  background: #ede9ff;
+  color: var(--purple);
+  margin-bottom: 16px;
+}
+#login svg {
+  width: 27px;
+  height: 27px;
+}
+p {
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#access button {
+  width: 100%;
+  margin: 20px 0;
+}
+.demo {
+  background: #f4f1ff;
+  padding: 16px;
+  border-radius: 12px;
+}
+.demo strong {
+  display: inline;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.demo p {
+  margin: 6px 0 0;
+}
+#columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  margin-bottom: 60px;
+}
+#columns > div {
+  min-width: 0;
+}
+article {
+  padding: 22px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+article h3 {
+  margin: 5px 0 0;
+}
+article small {
+  color: var(--purple);
+  font-weight: 750;
+}
+details {
+  margin-top: 14px;
+}
+summary {
+  cursor: pointer;
+  color: var(--purple);
+}
+#history b {
+  width: auto;
+  min-width: 65px;
+  padding: 0 9px;
+  margin-left: auto;
+  color: #08775c;
+  background: #def8ee;
+}
+#history .pending {
+  color: #915607;
+  background: #fff2d9;
+  font-size: 12px;
+}
+#notice:empty {
+  display: none;
+}
+#error,
+#notice {
+  color: #ac3050;
+  text-align: center;
+}
+#group {
+  color: var(--gray);
+}
+@media (max-width: 760px) {
+  #columns {
+    grid-template-columns: 1fr;
+  }
+  #login {
+    padding: 24px;
+  }
+  #logout {
+    padding: 8px;
+    font-size: 12px;
+  }
+  header .bar {
+    font-size: 12px;
+  }
+  strong {
+    font-size: 20px;
+  }
+}

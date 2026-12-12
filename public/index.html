@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Aula · Panel docente</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="wrap bar">
+      <strong
+        ><b><i data-lucide="graduation-cap"></i></b>Aula</strong
+      >
+      <nav></nav>
+      <div class="profile">
+        <span>AR</span>
+        <div>Alejandra Ruiz<small>Docente</small></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="bar">
+      <div>
+        <h1>Panel de revisión</h1>
+        <div id="caption"></div>
+      </div>
+      <button id="publish"><i data-lucide="send"></i>Publicar tarea</button>
+      <button id="library"><i data-lucide="clipboard-check"></i>Rúbricas</button
+      ><button class="primary" id="add">
+        <i data-lucide="plus"></i>Nueva entrega
+      </button>
+    </section>
+    <div id="stats"></div>
+    <div class="layout">
+      <article>
+        <div class="bar tools">
+          <h2>Entregas recientes</h2>
+          <button id="search" aria-label="Buscar">
+            <i data-lucide="search"></i></button
+          ><button id="filters">
+            <i data-lucide="sliders-horizontal"></i>Filtros
+          </button>
+        </div>
+        <div id="options" hidden>
+          <input
+            type="search"
+            placeholder="Buscar alumno o tarea"
+            aria-label="Buscar alumno o tarea"
+          /><select aria-label="Grupo"></select>
+        </div>
+        <div id="tabs"></div>
+        <div id="list"></div>
+        <footer class="bar"></footer>
+      </article>
+      <aside>
+        <div class="bar">
+          <b><i data-lucide="sparkles"></i></b>
+          <h2>Asistente IA</h2>
+          <button id="reset" title="Nueva conversación">
+            <i data-lucide="square-pen"></i>
+          </button>
+        </div>
+        <div id="intro">
+          <svg
+            width="204"
+            height="136"
+            viewBox="0 0 204 136"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="shell" x2=".28" y2="1">
+                <stop stop-color="white" />
+                <stop offset=".63" stop-color="#fafaff" />
+                <stop offset="1" stop-color="#b9afff" />
+              </linearGradient>
+              <linearGradient id="ear" x2=".3" y2="1">
+                <stop stop-color="#aba2ff" />
+                <stop offset="1" stop-color="#5938dc" />
+              </linearGradient>
+              <path
+                id="star"
+                d="M0 -12 Q2 -2 10 0 Q2 2 0 12 Q-2 2 -10 0 Q-2 -2 0 -12"
+              />
+            </defs>
+            <ellipse cx="104" cy="124" rx="37" ry="4" fill="#ded6ff" />
+            <g fill="url(#ear)">
+              <use href="#star" x="32" y="51" />
+              <use href="#star" x="169" y="76" />
+              <use href="#star" transform="translate(155 29) scale(.6)" />
+              <circle cx="45" cy="93" r="3" />
+              <circle cx="176" cy="44" r="2" />
+            </g>
+            <g transform="rotate(-7 102 68)">
+              <path stroke="#8261ff" stroke-width="4" d="M103 34V18" />
+              <circle cx="103" cy="17" r="7" fill="url(#ear)" />
+              <rect
+                x="47"
+                y="51"
+                width="111"
+                height="31"
+                rx="14"
+                fill="url(#ear)"
+              />
+              <rect
+                x="55"
+                y="29"
+                width="95"
+                height="70"
+                rx="32"
+                fill="url(#shell)"
+                stroke="#c7bdff"
+              />
+              <rect
+                x="66"
+                y="43"
+                width="73"
+                height="44"
+                rx="21"
+                fill="#252052"
+                stroke="#beb5ff"
+                stroke-width="3"
+              />
+              <path
+                d="M85 60v8m35 -8v8"
+                stroke="#99edff"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+              <path
+                d="M97 70q5 7 11 0"
+                stroke="white"
+                stroke-width="2.6"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <g fill="url(#shell)" stroke="#cbc0ff">
+                <ellipse cx="73" cy="102" rx="12" ry="8" />
+                <ellipse cx="132" cy="102" rx="12" ry="8" />
+              </g>
+            </g>
+          </svg>
+          <h2>¡Hola! Soy tu asistente</h2>
+          <p>¿En qué te ayudo hoy?</p>
+          <div id="prompts"></div>
+        </div>
+        <div id="messages" aria-live="polite"></div>
+        <form id="chat">
+          <input
+            maxlength="1500"
+            aria-label="Pregunta"
+            placeholder="Escribe tu pregunta..."
+            required
+          /><button class="primary" aria-label="Enviar">
+            <i data-lucide="arrow-up"></i>
+          </button>
+        </form>
+        <small id="mode"></small>
+      </aside>
+    </div>
+  </main>
+  <dialog><form id="edit"></form></dialog>
+  <script src="/icons.js"></script>
+  <script src="/app.js"></script>
+  <script src="/materials.js"></script>
+  <script src="/publish.js"></script>
+</html>
